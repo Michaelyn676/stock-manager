@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Stock Manager</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { display: block; }
+    main { max-width: 900px; margin: auto; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+    .cards div { background: #fff; padding: 16px; border-top: 4px solid #0f6b78; }
+    .cards strong { display: block; font-size: 1.6rem; }
+    .table-wrap { overflow-x: auto; background: #fff; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid #d5dde2; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav><a href="dashboard.html">Dashboard</a> | <a href="products.html">Products</a> | <a href="sales.html">Sales</a> | <a href="expenses.html">Expenses</a></nav>
+    <h1>Dashboard</h1>
+    <p id="message" role="status"></p>
+    <div class="cards">
+      <div>Revenue <strong id="revenue">...</strong></div>
+      <div>Cost of goods sold <strong id="cost">...</strong></div>
+      <div>Expenses <strong id="expenses">...</strong></div>
+      <div><span id="result-label">Profit or loss</span> <strong id="result">...</strong></div>
+    </div>
+    <h2>Low stock</h2>
+    <ul id="low"></ul>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="config.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>
