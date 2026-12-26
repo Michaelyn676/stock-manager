@@ -27,4 +27,4 @@ Row Level Security allows only logged-in users to access data. Only the publisha
 - Sales and expenses cannot be edited or deleted in the app.
 
 ## AI use
-Claude, an AI assistant, helped plan the project and draft the design and code.
+Claude, an AI assistant, generated most of the code and drafted the design and README. I chose the project idea and features, set up Supabase and GitHub, added the files, and tested and deployed the application. I also used the slides to help me understand the concept.
