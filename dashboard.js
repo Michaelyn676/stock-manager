@@ -42,4 +42,9 @@ async function start() {
   }
 }
 
+$("logout").addEventListener("click", async () => {
+  await db.auth.signOut();
+  location.href = "index.html";
+});
+
 start();
