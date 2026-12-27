@@ -24,3 +24,4 @@ input { border: 1px solid #6b7c88; }
 button { margin-top: 24px; border: 0; background: #0f6b78; color: #fff; cursor: pointer; }
 button:disabled { opacity: 0.6; }
 input:focus-visible, button:focus-visible { outline: 3px solid #e0a100; }
+main { width: 100%; }
