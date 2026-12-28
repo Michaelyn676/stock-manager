@@ -1,27 +1,39 @@
 * { box-sizing: border-box; }
-body {
-  margin: 0;
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
-  padding: 16px;
-  font-family: system-ui, sans-serif;
-  background: #e8eef2;
-  color: #14232e;
-}
-.card {
-  width: 100%;
-  max-width: 360px;
-  padding: 32px;
-  background: #fff;
-  border-top: 6px solid #0f6b78;
-  border-radius: 6px;
-}
-h1 { margin-top: 0; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #e8eef2; color: #14232e; }
+main { width: 100%; padding: 0 16px; }
+h1 { margin-top: 0; line-height: 1.2; }
 label { display: block; margin: 16px 0 4px; font-weight: 600; }
-input, button { width: 100%; padding: 10px; font: inherit; border-radius: 4px; }
+input, button, select { width: 100%; padding: 10px; font: inherit; border-radius: 4px; }
 input { border: 1px solid #6b7c88; }
 button { margin-top: 24px; border: 0; background: #0f6b78; color: #fff; cursor: pointer; }
 button:disabled { opacity: 0.6; }
-input:focus-visible, button:focus-visible { outline: 3px solid #e0a100; }
-main { width: 100%; }
+input:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid #e0a100; }
+
+/* Top bar (home and login) and menu (other pages) */
+.top, main > nav { background: #0b3d46; color: #fff; text-align: center; }
+.top { padding: 16px 8px; }
+.brand { font-size: 1.5rem; font-weight: 700; }
+nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; font-size: 0; }
+nav a { font-size: 1rem; padding: 8px 0; }
+.top a, main > nav a { color: #fff; text-decoration: none; }
+.top nav { margin-top: 8px; }
+main > nav { margin: 0 -16px 20px; padding: 10px; }
+
+/* Home page */
+.home { padding: 0; text-align: center; }
+.home section { padding: 40px 16px; }
+.hero { background: #d5ecef; }
+.hero h1 { font-size: 2rem; }
+.btn { display: inline-block; padding: 12px 28px; background: #0f6b78; color: #fff; border-radius: 6px; text-decoration: none; }
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; max-width: 900px; margin: auto; }
+.features div { background: #fff; padding: 12px; border-top: 4px solid #0f6b78; border-radius: 6px; }
+#about { background: #fff; }
+
+/* Login box */
+.card { max-width: 360px; width: calc(100% - 32px); margin: 32px auto; padding: 24px; background: #fff; border-top: 6px solid #0f6b78; border-radius: 6px; }
+
+/* Footer */
+footer, main:not(.card):not(.home)::after { background: #0b3d46; color: #fff; text-align: center; }
+footer { padding: 20px 16px; }
+main:not(.card):not(.home)::after { content: "\00a9\00a0 2026 Stock Manager"; display: block; margin: 32px -16px 0; padding: 24px; }

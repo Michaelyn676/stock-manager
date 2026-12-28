@@ -3,24 +3,37 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Log in | Stock Manager</title>
+  <title>Home | Stock Manager</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="card">
-    <h1>Stock Manager</h1>
-    <form id="login-form">
-      <label for="email">Email</label>
-      <input type="email" id="email" autocomplete="username" required>
-      <label for="password">Password</label>
-      <input type="password" id="password" autocomplete="current-password" required>
-      <button type="submit" id="login-button">Log in</button>
-      <p id="message" role="status"></p>
-    </form>
+  <header class="top">
+    <a class="brand" href="index.html">Stock Manager</a>
+    <nav><a href="index.html">Home</a><a href="index.html#features">Features</a><a href="index.html#about">About</a><a href="login.html">Login / Register</a></nav>
+  </header>
+  <main class="home">
+    <section class="hero">
+      <h1>Run your shop with clear numbers</h1>
+      <p>Record products, sales and expenses, and see your profit or loss.</p>
+      <a class="btn" href="login.html">Get started</a>
+    </section>
+    <section id="features">
+      <h2>What you can do</h2>
+      <div class="features">
+        <div><h3>Products</h3><p>Add, search and export your items.</p></div>
+        <div><h3>Sales</h3><p>Stock reduces automatically.</p></div>
+        <div><h3>Expenses</h3><p>Keep track of business costs.</p></div>
+        <div><h3>Dashboard</h3><p>See profit, loss and low stock.</p></div>
+      </div>
+    </section>
+    <section id="about">
+      <h2>About</h2>
+      <p>Stock Manager is a student capstone project for small e-commerce businesses. It works on phones and computers.</p>
+    </section>
   </main>
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-  <script src="config.js"></script>
-  <script src="login.js"></script>
+  <footer>
+    <p>&copy; 2026 Stock Manager</p>
+    <p>Products, sales and profit in one place.</p>
+  </footer>
 </body>
 </html>
