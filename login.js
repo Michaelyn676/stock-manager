@@ -1,34 +1,37 @@
-const form = document.getElementById("login-form");
-const loginButton = document.getElementById("login-button");
-const registerButton = document.getElementById("register-button");
-const message = document.getElementById("message");
+// Used by both login.html and register.html
+const $ = (id) => document.getElementById(id);
+const nameInput = $("full-name"); // only the Register page has this
 
-// Used for both logging in and creating an account
-async function authenticate(isNew) {
-  if (!form.reportValidity()) return; // email and password must be filled in
-  loginButton.disabled = registerButton.disabled = true;
-  message.textContent = "Please wait...";
+$("toggle").addEventListener("click", () => {
+  const show = $("password").type === "password";
+  $("password").type = show ? "text" : "password";
+  $("toggle").setAttribute("aria-pressed", show);
+});
 
-  const details = {
-    email: document.getElementById("email").value.trim(),
-    password: document.getElementById("password").value
-  };
-  const { data, error } = isNew
-    ? await db.auth.signUp(details)
-    : await db.auth.signInWithPassword(details);
+$("auth-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const email = $("email").value.trim();
+  const password = $("password").value;
+  if (nameInput && !nameInput.value.trim()) {
+    return ($("message").textContent = "Please enter your name.");
+  }
+  $("submit").disabled = true;
+  $("message").textContent = "Please wait...";
 
-  loginButton.disabled = registerButton.disabled = false;
+  const { data, error } = nameInput
+    ? await db.auth.signUp({
+        email,
+        password,
+        options: { data: { full_name: nameInput.value.trim() } }
+      })
+    : await db.auth.signInWithPassword({ email, password });
+
+  $("submit").disabled = false;
   if (error) {
-    message.textContent = (isNew ? "Registration failed: " : "Login failed: ") + error.message;
+    $("message").textContent = error.message;
   } else if (data.session) {
     location.href = "dashboard.html";
   } else {
-    message.textContent = "Check your email to confirm your account.";
+    $("message").textContent = "Check your email to confirm your account.";
   }
-}
-
-form.addEventListener("submit", (event) => {
-  event.preventDefault();
-  authenticate(false);
 });
-registerButton.addEventListener("click", () => authenticate(true));

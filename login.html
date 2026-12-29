@@ -3,31 +3,34 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Log in | Stock Manager</title>
+  <title>Login | Stock Manager</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="top">
     <a class="brand" href="index.html">Stock Manager</a>
-    <nav><a href="index.html">Home</a><a href="index.html#features">Features</a><a href="index.html#about">About</a><a href="login.html">Login / Register</a></nav>
+    <nav><a href="index.html">Home</a><a href="index.html#features">Features</a><a href="index.html#about">About</a><a href="login.html">Login</a><a href="register.html">Register</a></nav>
   </header>
   <main class="card">
-    <h1>Stock Manager</h1>
-    <form id="login-form">
+    <h1>Login</h1>
+    <p>Sign in to manage your stock.</p>
+    <form id="auth-form">
       <label for="email">Email</label>
       <input type="email" id="email" autocomplete="username" required>
       <label for="password">Password</label>
-      <input type="password" id="password" autocomplete="current-password" required>
-      <button type="submit" id="login-button">Log in</button>
-      <button type="button" id="register-button">Create account</button>
+      <div class="password">
+        <input type="password" id="password" autocomplete="current-password" required>
+        <button type="button" id="toggle" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+      </div>
+      <button type="submit" id="submit">Login</button>
       <p id="message" role="status"></p>
     </form>
+    <p>No account? <a href="register.html">Register</a></p>
   </main>
   <footer>
     <p>&copy; 2026 Stock Manager</p>
     <p>Products, sales and profit in one place.</p>
   </footer>
-
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
   <script src="config.js"></script>
   <script src="login.js"></script>

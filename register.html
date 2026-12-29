@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | Stock Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="index.html">Stock Manager</a>
+    <nav><a href="index.html">Home</a><a href="index.html#features">Features</a><a href="index.html#about">About</a><a href="login.html">Login</a><a href="register.html">Register</a></nav>
+  </header>
+  <main class="card">
+    <h1>Register</h1>
+    <p>Create an account to track your stock.</p>
+    <form id="auth-form">
+      <label for="full-name">Full Name</label>
+      <input id="full-name" autocomplete="name" maxlength="80" required>
+      <label for="email">Email</label>
+      <input type="email" id="email" autocomplete="username" required>
+      <label for="password">Password</label>
+      <div class="password">
+        <input type="password" id="password" autocomplete="new-password" minlength="6" required>
+        <button type="button" id="toggle" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+      </div>
+      <button type="submit" id="submit">Register</button>
+      <p id="message" role="status"></p>
+    </form>
+    <p>Have an account? <a href="login.html">Login</a></p>
+  </main>
+  <footer>
+    <p>&copy; 2026 Stock Manager</p>
+    <p>Products, sales and profit in one place.</p>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="config.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>
