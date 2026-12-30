@@ -33,4 +33,4 @@ Row Level Security limits each user to their own records. Only the publishable k
 - Sales and expenses cannot be edited or deleted in the app.
 
 ## AI use
-Claude, an AI assistant, generated most of the code and drafted the design, README and report. I chose the project idea and features, set up Supabase and GitHub, added the files, and tested and deployed the application. I wrote the Dashboard logout function with guidance from Claude. I also used the slides to make me understand the concept.
+Claude, an AI assistant, generated most of the codes and drafted the design and README. I also wrote the report myself with a little guidance from claude. I chose the project idea and features, set up Supabase and GitHub, added the files, and tested and deployed the application. I wrote the Dashboard logout function with guidance from Claude. I also used the slides to make me understand the concept.
